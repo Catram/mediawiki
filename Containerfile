@@ -11,15 +11,18 @@
 # tarballs pinned in extensions.tsv, checks each against its SHA-256, and
 # unpacks them, all owned by root. Then the local changes, as patches relative
 # to w/, are applied in name order. Only w/ is copied into the image.
-# For now w/ comes from 1.46.2-15, built from these same pins, because
-# extdist.wmflabs.org is down and mwfetch cannot reach it. Revert this once it
-# is back. The ARG lines stay, as the build workflow reads MW_VERSION here.
-FROM ghcr.io/catram/mediawiki:1.46.2-21@sha256:4104942f0c77ab7da0ff8967eb5d332c78f99a4b3359ba01e3fa9f272d63cc19 AS fetch
+FROM ghcr.io/catram/mwfetch:1@sha256:4893695afd70deefaedc9eb474ffe65b2e6dfe6fb007bff5c15bb44d8836d91f AS fetch
 ARG MW_VERSION=1.46.2
 ARG MW_SHA256=8f7f937f8bbc1acd4cef1c5362a95f248dcd242020f2588798eb2f73ac2e69ba
+COPY extensions.tsv /src/
+COPY patches/ /src/patches/
 RUN set -eux; \
-	mkdir /out; \
-	cp -a /var/www/html/w /out/w
+	mwfetch install -version "$MW_VERSION" -sha256 "$MW_SHA256" \
+	-list /src/extensions.tsv /out/w; \
+	for p in /src/patches/*.patch; do \
+	[ -e "$p" ] || continue; \
+	patch -d /out/w -p1 --forward --batch < "$p"; \
+	done
 
 FROM docker.io/library/php:8.5-apache@sha256:7cd25eb48f9763dfeabe8fda3939897aca2001802fadeafa1b602f26c735ef96
 
