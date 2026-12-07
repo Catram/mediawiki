@@ -1,6 +1,6 @@
 path	url	sha256	note
-skins/CologneBlue	https://extdist.wmflabs.org/dist/skins/CologneBlue-REL1_46-75bd9b8.tar.gz	2e9897faf5039cb3e7655b698faef3ec3e96fac268a4eea7e00bd37837a1f841	
-skins/Modern	https://extdist.wmflabs.org/dist/skins/Modern-REL1_46-df91989.tar.gz	650069b728fc9b9af4ea9b49899fd577649a097b24db9bf17283832e0aa2038e	
+skins/CologneBlue	https://extdist.wmflabs.org/dist/skins/CologneBlue-REL1_46-d053b29.tar.gz	2eab535e4326899491909cb3141b5ddc51d509b77fe2eda882ac98a330c90f85	
+skins/Modern	https://extdist.wmflabs.org/dist/skins/Modern-REL1_46-6523e31.tar.gz	861e282b67fefd539d3d4a5d93370750c27df012d05361f8ab4e83b90f341c72	
 extensions/Disambiguator	https://extdist.wmflabs.org/dist/extensions/Disambiguator-REL1_46-508ac53.tar.gz	a8af45cbdfff4c470879a74efadefe72a45ad76cc04a099362ac4ae1c0207127	
 extensions/LabeledSectionTransclusion	https://extdist.wmflabs.org/dist/extensions/LabeledSectionTransclusion-REL1_46-1448f3c.tar.gz	e04fa9d599a2d4c8a48f70dd572c784041f53a2a15f2297bb55490076e765995	
 extensions/PagedTiffHandler	https://extdist.wmflabs.org/dist/extensions/PagedTiffHandler-REL1_46-66f370d.tar.gz	00d9adbf8bbe8fa53bebbd08a1609182247196f47833d9c024149e0cfcc6f880	
