@@ -21,8 +21,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  # The pins job commits moved pins to main.
+  # The changes job pushes moved pins to a branch and opens a pull request.
   contents: write
+  pull-requests: write
   packages: write
 
 concurrency:
@@ -35,17 +36,15 @@ env:
 jobs:
   # Weekly and by hand: finds what changed since the published image. It moves
   # the pins in extensions.tsv to ExtensionDistributor's current tarballs and
-  # commits them if they moved, and checks whether the base image in the
-  # Containerfile is the one the published image was built on. The build
-  # follows only if either changed, so a week with nothing new builds nothing.
-  # A tarball that is not built yet fails this job, and next week's run tries
-  # again.
+  # opens a pull request if they moved; merging it builds the image. It also
+  # checks whether the base image in the Containerfile is the one the
+  # published image was built on, and builds if not, so a week with nothing new
+  # builds nothing. A tarball that is not built yet fails this job, and next
+  # week's run tries again.
   changes:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
-      # The commit with the moved pins; empty if none moved.
-      ref: ${{ steps.commit.outputs.commit-hash }}
       # true if the published image was built on another base image.
       base: ${{ steps.base.outputs.changed }}
     steps:
@@ -91,32 +90,31 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
 
-      - name: Commit pins
-        id: commit
-        uses: planetscale/ghcommit-action@v0.2.22
+      # main requires the build check, which a pull request opened with
+      # GITHUB_TOKEN does not run; the owner pushes a signed commit to it.
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
-          commit_message: ${{ steps.moved.outputs.message }}
-          repo: ${{ github.repository }}
-          branch: ${{ github.ref_name }}
-          file_pattern: extensions.tsv
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          branch: pins/extensions
+          add-paths: extensions.tsv
+          commit-message: ${{ steps.moved.outputs.message }}
+          sign-commits: true
+          title: "fix: move extension pins"
+          body-path: ${{ runner.temp }}/moved.txt
+          delete-branch: true
 
   build:
     needs: changes
     # Runs on every push and pull request, when the changes job is skipped, and
-    # after the changes job only if it found something new.
+    # after the changes job only if the base image changed.
     if: >-
       !cancelled() && (github.event_name == 'push' ||
-      github.event_name == 'pull_request' || needs.changes.outputs.ref != '' ||
+      github.event_name == 'pull_request' ||
       needs.changes.outputs.base == 'true')
     # GitHub's Ubuntu image comes with Podman.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          # The commit with the moved pins, when the changes job made one.
-          ref: ${{ needs.changes.outputs.ref || github.sha }}
 
       - name: Read the pinned MediaWiki version
         id: mw

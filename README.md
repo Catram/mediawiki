@@ -110,24 +110,30 @@ go -C mwfetch test ./...
 
 The `mwfetch` workflow builds the image from `mwfetch/Containerfile`,
 running the tests, whenever `mwfetch/` changes. On `main` it pushes the image,
-tagged with the run number and `latest`, and commits the new tag and digest
-into the `fetch` stage's `FROM`. A change only to `mwfetch/` does not rebuild
-the wiki image; the next build uses the new pin. Use a new feature of
-`mwfetch` in the `Containerfile` only after that commit.
+tagged with the run number and `latest`, and opens a pull request that moves
+the `fetch` stage's `FROM` to the new tag and digest. A change only to
+`mwfetch/` does not rebuild the wiki image; the next build uses the new pin.
+Use a new feature of `mwfetch` in the `Containerfile` only after that pull
+request is merged.
 
 ## Building
+
+`main` requires the `build` check. A pull request opened by a workflow does
+not run it, so push a signed commit to the pin pull requests before merging
+them.
 
 Every push to `main` builds and pushes the image on a GitHub-hosted runner.
 The base image and the mwfetch image are pinned by digest in the
 `Containerfile`, so a build depends only on the commit; Dependabot's pull
-requests move the base image, and the `mwfetch` workflow moves its own. Each build records its base image in the
+requests move the base image, and the `mwfetch` workflow's pull requests move its own. Each build records its base image in the
 `org.opencontainers.image.base.digest` label.
 
 A weekly scheduled run builds only if something changed since the published
-image: it moves the extension pins with `mwfetch update` and commits
-them if one moved, with what moved in the message, and compares the base
-image in the `Containerfile` with the published image's label. A week with
-nothing new builds nothing. If a tarball is not built yet, the run fails and
+image: it moves the extension pins with `mwfetch update` and, if one moved,
+opens a pull request that says what moved; merging it builds the image. It
+also compares the base image in the `Containerfile` with the published
+image's label and builds if they differ. A week with nothing new builds
+nothing. If a tarball is not built yet, the run fails and
 next week's tries again; run the workflow by hand to try sooner.
 
 Each build is tagged `<version>-<run number>`, e.g. `1.46.2-4`; deployments

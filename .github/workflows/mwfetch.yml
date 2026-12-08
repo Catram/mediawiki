@@ -1,9 +1,9 @@
 name: mwfetch
 
-# Builds ghcr.io/catram/mwfetch when mwfetch/ changes, and moves the pin in
-# the Containerfile's fetch stage to it. The image build itself does not
-# depend on mwfetch's source, so a change here does not rebuild the wiki
-# image; the next build uses the new pin.
+# Builds ghcr.io/catram/mwfetch when mwfetch/ changes, and opens a pull
+# request moving the pin in the Containerfile's fetch stage to it. The image
+# build itself does not depend on mwfetch's source, so a change here does not
+# rebuild the wiki image; the next build uses the new pin.
 on:
   push:
     branches: [main]
@@ -19,8 +19,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  # Commits the moved pin to main.
+  # Pushes the moved pin to a branch and opens a pull request.
   contents: write
+  pull-requests: write
   packages: write
 
 concurrency:
@@ -72,18 +73,19 @@ jobs:
           sed -i "s|^FROM ghcr\.io/catram/mwfetch[^ ]* AS fetch\$|$pin|" Containerfile
           grep -qxF "$pin" Containerfile
 
-      # Fails if main has moved since this run's commit; run the workflow by
-      # hand to build from the new one.
-      - name: Commit the pin
+      # main requires the build check, which a pull request opened with
+      # GITHUB_TOKEN does not run; the owner pushes a signed commit to it.
+      - name: Open a pull request
         if: github.ref == 'refs/heads/main'
-        uses: planetscale/ghcommit-action@v0.2.22
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
-          commit_message: |
+          branch: pins/mwfetch
+          add-paths: Containerfile
+          commit-message: |
             fix: move the mwfetch pin
 
             Pins ${{ env.IMAGE }}:${{ github.run_number }}, built from ${{ github.sha }}.
-          repo: ${{ github.repository }}
-          branch: ${{ github.ref_name }}
-          file_pattern: Containerfile
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          sign-commits: true
+          title: "fix: move the mwfetch pin"
+          body: Pins ${{ env.IMAGE }}:${{ github.run_number }}, built from ${{ github.sha }}.
+          delete-branch: true
