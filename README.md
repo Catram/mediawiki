@@ -118,9 +118,8 @@ request is merged.
 
 ## Building
 
-`main` requires the `build` check. A pull request opened by a workflow does
-not run it, so push a signed commit to the pin pull requests before merging
-them.
+`main` requires the `build` check. On the pin pull requests, which a
+workflow opens, it runs only once approved.
 
 Every push to `main` builds and pushes the image on a GitHub-hosted runner.
 The base image and the mwfetch image are pinned by digest in the

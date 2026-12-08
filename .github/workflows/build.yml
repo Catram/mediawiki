@@ -90,8 +90,7 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
 
-      # main requires the build check, which a pull request opened with
-      # GITHUB_TOKEN does not run; the owner pushes a signed commit to it.
+      # A signed commit; its checks wait for the owner's approval.
       - name: Open a pull request
         uses: peter-evans/create-pull-request@v8.1.3
         with:

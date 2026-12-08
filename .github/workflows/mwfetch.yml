@@ -73,8 +73,7 @@ jobs:
           sed -i "s|^FROM ghcr\.io/catram/mwfetch[^ ]* AS fetch\$|$pin|" Containerfile
           grep -qxF "$pin" Containerfile
 
-      # main requires the build check, which a pull request opened with
-      # GITHUB_TOKEN does not run; the owner pushes a signed commit to it.
+      # A signed commit; its checks wait for the owner's approval.
       - name: Open a pull request
         if: github.ref == 'refs/heads/main'
         uses: peter-evans/create-pull-request@v8.1.3
