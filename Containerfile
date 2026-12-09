@@ -11,7 +11,7 @@
 # tarballs pinned in extensions.tsv, checks each against its SHA-256, and
 # unpacks them, all owned by root. Then the local changes, as patches relative
 # to w/, are applied in name order. Only w/ is copied into the image.
-FROM ghcr.io/catram/mwfetch:12@sha256:2f754a273579bd8451c598b6dd2d822df5ebca48cf6095ed8029fda4c1626ebe AS fetch
+FROM ghcr.io/catram/mwfetch:13@sha256:aa1bc50599e9d2cc61fd030eb6ae1869c34cf1d770c76c7f268ee219b1b5a48a AS fetch
 ARG MW_VERSION=1.46.2
 ARG MW_SHA256=8f7f937f8bbc1acd4cef1c5362a95f248dcd242020f2588798eb2f73ac2e69ba
 COPY extensions.tsv /src/
