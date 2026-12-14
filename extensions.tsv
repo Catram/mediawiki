@@ -1,7 +1,7 @@
 path	url	sha256	note
-skins/CologneBlue	https://extdist.wmflabs.org/dist/skins/CologneBlue-REL1_46-d053b29.tar.gz	2eab535e4326899491909cb3141b5ddc51d509b77fe2eda882ac98a330c90f85	
-skins/Modern	https://extdist.wmflabs.org/dist/skins/Modern-REL1_46-6523e31.tar.gz	861e282b67fefd539d3d4a5d93370750c27df012d05361f8ab4e83b90f341c72	
-extensions/Disambiguator	https://extdist.wmflabs.org/dist/extensions/Disambiguator-REL1_46-508ac53.tar.gz	a8af45cbdfff4c470879a74efadefe72a45ad76cc04a099362ac4ae1c0207127	
-extensions/LabeledSectionTransclusion	https://extdist.wmflabs.org/dist/extensions/LabeledSectionTransclusion-REL1_46-1448f3c.tar.gz	e04fa9d599a2d4c8a48f70dd572c784041f53a2a15f2297bb55490076e765995	
-extensions/PagedTiffHandler	https://extdist.wmflabs.org/dist/extensions/PagedTiffHandler-REL1_46-66f370d.tar.gz	00d9adbf8bbe8fa53bebbd08a1609182247196f47833d9c024149e0cfcc6f880	
-extensions/ProofreadPage	https://extdist.wmflabs.org/dist/extensions/ProofreadPage-REL1_46-3b88975.tar.gz	49bc60892f0e3ae150be6888e5bf993bda0dc4c2615835ff66883babb07145f9	
+skins/CologneBlue	https://extdist.wmflabs.org/dist/skins/CologneBlue-REL1_46-b9d94c6.tar.gz	60986057e561fe0e6b070ac5a1c6a4ba9c9a46c5288b9cbb373f00a781fcb0e9	
+skins/Modern	https://extdist.wmflabs.org/dist/skins/Modern-REL1_46-1304597.tar.gz	4f53e478a2c96fcef505d3048675588cc0b08f3d0425c72b9edfa4f58775ab98	
+extensions/Disambiguator	https://extdist.wmflabs.org/dist/extensions/Disambiguator-REL1_46-f18f0e4.tar.gz	ca588e11c92562c57e2d497ab6a23feb7d775ef8db11612e8065acc9b3fb1738	
+extensions/LabeledSectionTransclusion	https://extdist.wmflabs.org/dist/extensions/LabeledSectionTransclusion-REL1_46-44e1964.tar.gz	3c9cc86c8f370472efb0afc9bea45ebcf70ba1bb1645bc2adee43e1fffa36a2e	
+extensions/PagedTiffHandler	https://extdist.wmflabs.org/dist/extensions/PagedTiffHandler-REL1_46-f3691c0.tar.gz	f886496c12bc7762328de364bad7decf39d4c7b763613cd5ae1ae1f32f8f922f	
+extensions/ProofreadPage	https://extdist.wmflabs.org/dist/extensions/ProofreadPage-REL1_46-afdf951.tar.gz	8728095542ba05bfc08d6b94a61d647650818117fe989efc0fa4b95d27fa5f36	
