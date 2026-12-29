@@ -1,7 +1,7 @@
 path	url	sha256	note
-skins/CologneBlue	https://extdist.wmflabs.org/dist/skins/CologneBlue-REL1_46-a299e1b.tar.gz	ebcf482c50ad2f8736872fdc622231e7b61913f18d2cea2a24fb770bfd0d6fb2	
-skins/Modern	https://extdist.wmflabs.org/dist/skins/Modern-REL1_46-20f0c81.tar.gz	1f7bfb47edcbff79c3f89888876d47cb298c9895fa1e624b6ee6da8425e90cc3	
-extensions/Disambiguator	https://extdist.wmflabs.org/dist/extensions/Disambiguator-REL1_46-87784ec.tar.gz	c367d14f2c8a8efb8314cc542e52eabc4da5413442ac1711212ffdd29efcd140	
-extensions/LabeledSectionTransclusion	https://extdist.wmflabs.org/dist/extensions/LabeledSectionTransclusion-REL1_46-c1bb605.tar.gz	93bbf639763fb0d535bde513bab18452285e6942a6edbea8d8261102e32fe488	
-extensions/PagedTiffHandler	https://extdist.wmflabs.org/dist/extensions/PagedTiffHandler-REL1_46-79f3243.tar.gz	05fe216fad848d77ed62c05f10e552f0ba0df723cdca1be1336e201daa7abdf4	
-extensions/ProofreadPage	https://extdist.wmflabs.org/dist/extensions/ProofreadPage-REL1_46-099843e.tar.gz	3db4f89e1945b777b5b1d55161dad7b3b38902234c9c3c3066c900892a5a58e2	
+skins/CologneBlue	https://extdist.wmflabs.org/dist/skins/CologneBlue-REL1_47-3288cdd.tar.gz	91c0c16384e5322d42add3e2a995dce376daf510e22df8ec44114a2db61d9345	
+skins/Modern	https://extdist.wmflabs.org/dist/skins/Modern-REL1_47-67dec38.tar.gz	103288b860b828350df2c698f3a393178425e7cbb41db8bf28f40b4dfdc974ca	
+extensions/Disambiguator	https://extdist.wmflabs.org/dist/extensions/Disambiguator-REL1_47-b5b25b1.tar.gz	972987ef06a2e8143c78e243ef6138702567d596b1863d1e6a655afccc600211	
+extensions/LabeledSectionTransclusion	https://extdist.wmflabs.org/dist/extensions/LabeledSectionTransclusion-REL1_47-4343d88.tar.gz	a7637977c5eafb747054b733339f54e624b2983ddb6dee255d9717fc7c30ccc9	
+extensions/PagedTiffHandler	https://extdist.wmflabs.org/dist/extensions/PagedTiffHandler-REL1_47-a395d6a.tar.gz	806c017ed5f69895469122c4dcfebba47cddd84c71285da204e5d98c5cdeea66	
+extensions/ProofreadPage	https://extdist.wmflabs.org/dist/extensions/ProofreadPage-REL1_47-24d3f2d.tar.gz	77f51651659b1ea02a03172949fe2b4b8d31ee54b741120b1162ba9e12704081	

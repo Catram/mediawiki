@@ -7,7 +7,7 @@ Podman Quadlet, one account per wiki, behind nginx on the host.
 
 ## What is in the image
 
-- The MediaWiki release in `MW_VERSION` (now 1.46.2), from
+- The MediaWiki release in `MW_VERSION` (now 1.47.2), from
   releases.wikimedia.org and checked against `MW_SHA256`, both in the
   `Containerfile`. The release brings `vendor/` and its bundled skins and
   extensions; the web installer, `mw-config/`, is left out.
@@ -80,7 +80,7 @@ release already bundles fails the build.
 The URL and SHA-256 pin an ExtensionDistributor tarball, which the build
 downloads and checks. `mwfetch update` moves the pins: it asks
 ExtensionDistributor's API, in one request, for each one's current tarball
-for the release's branch (`REL1_46` for 1.46), the same that
+for the release's branch (`REL1_47` for 1.47), the same that
 [Special:ExtensionDistributor](https://www.mediawiki.org/wiki/Special:ExtensionDistributor)
 hands out, and prints what moved. To add one, add a row with just its path
 and run it, which needs Go:
@@ -135,15 +135,15 @@ image's label and builds if they differ. A week with nothing new builds
 nothing. If a tarball is not built yet, the run fails and
 next week's tries again; run the workflow by hand to try sooner.
 
-Each build is tagged `<version>-<run number>`, e.g. `1.46.2-4`; deployments
-pin one of these tags. The series tag, e.g. `1.46`, always points to the
+Each build is tagged `<version>-<run number>`, e.g. `1.47.2-4`; deployments
+pin one of these tags. The series tag, e.g. `1.47`, always points to the
 latest build.
 
 To move to a new release, change `MW_VERSION` and `MW_SHA256` in the
 `Containerfile`; the SHA-256 is in the release announcement, or:
 
 ```sh
-curl -fsSL https://releases.wikimedia.org/mediawiki/1.46/mediawiki-1.46.2.tar.gz | sha256sum
+curl -fsSL https://releases.wikimedia.org/mediawiki/1.47/mediawiki-1.47.2.tar.gz | sha256sum
 ```
 
 For a new release series, also run `mwfetch update` to move every pin

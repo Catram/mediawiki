@@ -12,8 +12,8 @@
 # unpacks them, all owned by root. Then the local changes, as patches relative
 # to w/, are applied in name order. Only w/ is copied into the image.
 FROM ghcr.io/catram/mwfetch:19@sha256:c76a0255d5e94959af02df76909449292b0608c9e5c924a07795d0b0cc0fe1a9 AS fetch
-ARG MW_VERSION=1.46.2
-ARG MW_SHA256=8f7f937f8bbc1acd4cef1c5362a95f248dcd242020f2588798eb2f73ac2e69ba
+ARG MW_VERSION=1.47.2
+ARG MW_SHA256=9fd4405e6bd85611dbf77c54863d5fe1c41980258a436ed1770b04c862ff8a87
 COPY extensions.tsv /src/
 COPY patches/ /src/patches/
 RUN set -eux; \
